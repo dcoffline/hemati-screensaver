@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Hemati Screensaver</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      width: 300px;
+      padding: 16px;
+      background: #0B0C16;
+      color: #ddf7ff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 13px;
+    }
+    h1 {
+      font-size: 15px;
+      letter-spacing: 0.08em;
+      color: #82fb9c;
+      margin-bottom: 12px;
+      font-family: "Cascadia Mono", "Roboto Mono", ui-monospace, monospace;
+    }
+    .field {
+      margin-bottom: 10px;
+    }
+    label.title {
+      display: block;
+      font-size: 11px;
+      color: #829dd4;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    select {
+      width: 100%;
+      padding: 7px 9px;
+      border-radius: 7px;
+      border: 1px solid #2d3450;
+      background: #151828;
+      color: #ddf7ff;
+      font-size: 13px;
+    }
+    select:focus {
+      outline: none;
+      border-color: #82fb9c;
+    }
+    .chk {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 10px 0 14px;
+      color: #b5c5db;
+      cursor: pointer;
+    }
+    .actions {
+      display: flex;
+      gap: 8px;
+    }
+    button {
+      flex: 1;
+      padding: 9px 10px;
+      border-radius: 8px;
+      border: 1px solid #82fb9c;
+      background: #173324;
+      color: #82fb9c;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #214a34;
+    }
+    button.secondary {
+      border-color: #2d3450;
+      background: #151828;
+      color: #b5c5db;
+      font-weight: 500;
+    }
+    .note {
+      margin-top: 10px;
+      font-size: 11px;
+      color: #6a6e95;
+      line-height: 1.4;
+    }
+  </style>
+</head>
+<body>
+  <h1>HEMATI SCREENSAVER</h1>
+
+  <div class="field">
+    <label class="title" for="selIdle">Auto-Launch When Idle</label>
+    <select id="selIdle">
+      <option value="0">Off (Manual Only)</option>
+      <option value="1">After 1 minute</option>
+      <option value="2">After 2 minutes</option>
+      <option value="5">After 5 minutes</option>
+      <option value="10">After 10 minutes</option>
+      <option value="15">After 15 minutes</option>
+    </select>
+  </div>
+
+  <div class="field">
+    <label class="title" for="selEffect">Animation Effect</label>
+    <select id="selEffect"></select>
+  </div>
+
+  <div class="field">
+    <label class="title" for="selTheme">Color Theme</label>
+    <select id="selTheme"></select>
+  </div>
+
+  <div class="field">
+    <label class="title" for="selSpeed">Animation Speed</label>
+    <select id="selSpeed">
+      <option value="0.65">Slow (Relaxed)</option>
+      <option value="1">Normal (Omarchy Default)</option>
+      <option value="1.45">Fast (Energetic)</option>
+    </select>
+  </div>
+
+  <label class="chk">
+    <input type="checkbox" id="chkLabel">
+    Show subtle effect name in corner
+  </label>
+
+  <div class="actions">
+    <button id="btnLaunch" type="button">Launch Fullscreen</button>
+    <button id="btnPreview" class="secondary" type="button">Interactive</button>
+  </div>
+
+  <p class="note">Auto-launched screensavers dismiss on any keypress or mouse move.</p>
+
+  <script src="hemati-engine.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

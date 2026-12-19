@@ -1,0 +1,21 @@
+{
+  "name": "Hemati ASCII Screensaver",
+  "short_name": "Hemati",
+  "description": "Animated Hemati Unicode ASCII screensaver with 14 effects and 5 themes.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0B0C16",
+  "theme_color": "#0B0C16",
+  "icons": [
+    {
+      "src": "icon-128.png",
+      "sizes": "128x128",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

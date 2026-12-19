@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Hemati ASCII Screensaver",
+  "version": "1.1.0",
+  "description": "Auto-launching fullscreen Hemati ASCII screensaver for Chromebook & Chrome with 14 animations and 5 themes.",
+  "permissions": [
+    "idle",
+    "storage",
+    "power"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Hemati ASCII Screensaver",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icon-16.png",
+      "48": "icon-48.png",
+      "128": "icon-128.png"
+    }
+  },
+  "icons": {
+    "16": "icon-16.png",
+    "48": "icon-48.png",
+    "128": "icon-128.png"
+  }
+}

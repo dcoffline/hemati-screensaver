@@ -11,7 +11,7 @@
   ███    █▀      ██████████  ▀█   ███   █▀    ███    █▀     ▄████▀   █▀
 ```
 
-The custom **Hemati** Unicode block screensaver built for **Omarchy Linux** and ported to a native, zero-dependency **Windows 10/11 (`.scr`)** screensaver and standalone **Linux TrueColor terminal** binary.
+The custom **Hemati** Unicode block screensaver originally built for **Omarchy Linux**, ported natively across **Windows**, **macOS**, **Chromebook (ChromeOS)**, and **Linux**.
 
 ## Features
 
@@ -23,14 +23,16 @@ The custom **Hemati** Unicode block screensaver built for **Omarchy Linux** and 
   - `oled-hackerman` — Pure `#000000` OLED background with Hackerman accents
   - `amber` — Warm amber CRT phosphor
   - `monochrome` — Crisp ice-white monochrome
-- **Windows native `.scr`:**
-  - Single self-contained 64-bit binary (no Python, runtime, or Nerd Fonts needed).
-  - Pixel-exact Unicode block rendering (seamless blocks, Per-Monitor HiDPI aware).
-  - Multi-monitor support (centers `HEMATI` independently on every display).
-  - Native Windows Screen Saver Settings live preview (`/p`) and Settings dialog (`/c`).
-- **Linux support:**
-  - **Omarchy Linux:** Installs [screensaver.txt](screensaver.txt) into `~/.config/omarchy/branding/screensaver.txt` for `omarchy-launch-screensaver` (`ttfx`).
-  - **Any Linux terminal:** Standalone 24-bit TrueColor CLI binary with live resize handling (`Space` skips to the next effect, any other key exits).
+- **Pixel-exact block rendering:** Seamless `█ ▀ ▄ ▌` glyphs on HiDPI / Retina displays with zero font seams and zero external runtime dependencies.
+
+## Platform Matrix
+
+| Platform | Package ([Latest Release](https://github.com/dcoffline/hemati-screensaver/releases/latest)) | Integration |
+| :--- | :--- | :--- |
+| **Windows 10/11 (x64)** | `Hemati-Screensaver-Windows.zip` | Native `Hemati.scr` (multi-monitor, `/p` preview, `/c` Settings dialog) + 1-click installer |
+| **macOS (Apple Silicon & Intel)** | `Hemati-Screensaver-macOS.zip` | Native universal `Hemati.saver` (`ScreenSaverView` + System Settings Options sheet) + universal terminal CLI |
+| **Chromebook (ChromeOS)** | `Hemati-Screensaver-Chromebook.zip` | Manifest V3 auto-idle Chrome Extension (`chrome.idle` + `chrome.power`) + offline installable PWA ([Live Web App](https://dcoffline.github.io/hemati-screensaver/)) |
+| **Linux (Omarchy & Any Distro)** | `Hemati-Screensaver-Linux-amd64.tar.gz` / `arm64` | Omarchy Wayland branding installer + standalone 24-bit TrueColor terminal CLI |
 
 ---
 
@@ -38,67 +40,82 @@ The custom **Hemati** Unicode block screensaver built for **Omarchy Linux** and 
 
 Download **`Hemati-Screensaver-Windows.zip`** from the [Latest Release](https://github.com/dcoffline/hemati-screensaver/releases/latest) and extract it:
 
-### Option 1 — One-Click Installer (Recommended)
-1. Double-click `Install-Hemati-Screensaver.bat`.
-2. Approve the Administrator prompt (copies `Hemati.scr` into `C:\Windows\System32\Hemati.scr`, unblocks it, and sets it as your active screensaver).
-3. Windows **Screen Saver Settings** opens automatically — click **Settings...** to pick your theme, effect, or speed, or **Preview** to test.
+1. **One-Click Installer:** Double-click `Install-Hemati-Screensaver.bat` and approve the Administrator prompt. It unblocks `Hemati.scr`, copies it to `C:\Windows\System32\Hemati.scr`, sets it active, and opens Windows **Screen Saver Settings**.
+2. **Manual:** Right-click `Hemati.scr` → **Install** (or **Test**).
+3. **Uninstall:** Double-click `Uninstall-Hemati-Screensaver.bat`.
 
-### Option 2 — Manual Install
-- Right-click `Hemati.scr` → **Install** (or **Test** to preview fullscreen).
-- To remove later, run `Uninstall-Hemati-Screensaver.bat` or delete `C:\Windows\System32\Hemati.scr`.
+Windows flags: `/s` fullscreen · `/c` Settings dialog · `/p <HWND>` preview · `/w` windowed test (`Space` = next effect, `Esc` = quit).
 
-### Windows CLI Flags
-| Flag | Action |
-| :--- | :--- |
-| `/s` | Run fullscreen across all monitors |
-| `/c` | Open the native Settings dialog |
-| `/p <HWND>` | Preview inside a parent window (used by Windows Settings) |
-| `/w` | Windowed 1280×720 preview (`Space` = next effect, `Esc` = quit) |
+---
+
+## Install on macOS
+
+Download **`Hemati-Screensaver-macOS.zip`** from the [Latest Release](https://github.com/dcoffline/hemati-screensaver/releases/latest) (universal Apple Silicon + Intel `Hemati.saver` + CLI), extract it, and run:
+
+```bash
+cd ~/Downloads/Hemati-Screensaver-macOS
+./install-macos.sh
+```
+
+This removes the download quarantine attribute, copies `Hemati.saver` into `~/Library/Screen Savers/`, refreshes macOS's screensaver cache, and opens **System Settings → Screen Saver**. Click **Options...** to pick your effect, color theme, or speed.
+
+- **Build locally on a Mac from source:** `git clone https://github.com/dcoffline/hemati-screensaver.git && cd hemati-screensaver && ./macos/install-macos.sh` (requires Xcode Command Line Tools: `xcode-select --install`).
+- **Terminal CLI (macOS):** `./hemati-screensaver` (included in the macOS release zip).
+- **Uninstall:** `./uninstall-macos.sh`
+
+---
+
+## Install on Chromebook (ChromeOS)
+
+ChromeOS does not support native OS screensaver plugins, so two seamless options are included:
+
+### Option 1 — Auto-Launching ChromeOS Extension (Recommended)
+Automatically launches the fullscreen Hemati screensaver whenever your Chromebook sits idle, and dismisses cleanly on any keypress or mouse move:
+
+1. Download and extract **`Hemati-Screensaver-Chromebook.zip`** from the [Latest Release](https://github.com/dcoffline/hemati-screensaver/releases/latest) into a permanent folder (e.g., `My files / Hemati`).
+2. Open `chrome://extensions` in Chrome and toggle **Developer mode** ON.
+3. Click **Load unpacked** and choose the `extension` folder.
+4. Click the green **H** icon in your toolbar to configure the idle timeout (`1`–`15` min), effect, and theme, or click **Launch Fullscreen**.
+
+### Option 2 — Installable Offline Web App (PWA)
+Open **[https://dcoffline.github.io/hemati-screensaver/](https://dcoffline.github.io/hemati-screensaver/)** in Chrome and click **Install** in the address bar (or open `pwa/index.html` offline from the Chromebook zip). Press `F` (or the Chromebook Fullscreen key `⤢`) for fullscreen, `Space` for next effect, and `S` for settings.
+
+### Option 3 — Chromebook Linux (Crostini)
+If Linux is enabled on your Chromebook, grab `Hemati-Screensaver-Linux-amd64.tar.gz` (Intel/AMD) or `Hemati-Screensaver-Linux-arm64.tar.gz` (ARM) and run `./hemati-screensaver`.
 
 ---
 
 ## Install on Linux
 
-### Option 1 — Omarchy Desktop (Native Wayland `omarchy-launch-screensaver`)
+### Option 1 — Omarchy Desktop (`omarchy-launch-screensaver`)
 ```bash
 git clone https://github.com/dcoffline/hemati-screensaver.git
 cd hemati-screensaver
 ./linux/install-omarchy.sh --test
 ```
-This backs up any existing `~/.config/omarchy/branding/screensaver.txt`, installs the Hemati wordmark, and launches `omarchy-launch-screensaver force`.
 
-### Option 2 — Standalone Linux Terminal Screensaver (Any Distro)
-Download `Hemati-Screensaver-Linux-amd64.tar.gz` from [Releases](https://github.com/dcoffline/hemati-screensaver/releases/latest) or build from source:
+### Option 2 — Standalone Linux Terminal Screensaver
+Download `Hemati-Screensaver-Linux-amd64.tar.gz` (or `arm64`) from [Releases](https://github.com/dcoffline/hemati-screensaver/releases/latest) or run:
 ```bash
 go build -o hemati-screensaver .
-./hemati-screensaver
+./hemati-screensaver --effect random --theme hackerman
 ```
-Useful flags:
-```bash
-./hemati-screensaver --effect beams --theme hackerman --speed 1.0 --label
-./hemati-screensaver --list-effects
-./hemati-screensaver --list-themes
-./hemati-screensaver --input /path/to/custom.txt
-```
-Press `Space` to jump to the next effect, or any other key to exit.
+Press `Space` for next effect, or any other key to exit.
 
 ---
 
 ## Customizing the ASCII Art
 
-The Hemati wordmark is embedded directly in both binaries via `//go:embed screensaver.txt`. To swap the art without rebuilding on Windows, drop a UTF-8 `screensaver.txt` file in the same folder as `Hemati.scr`.
-
----
+- **Windows:** Place a UTF-8 `screensaver.txt` beside `Hemati.scr`.
+- **macOS:** Place a UTF-8 `screensaver.txt` at `~/Library/Application Support/HematiScreensaver/screensaver.txt`.
+- **Linux CLI:** Run `./hemati-screensaver --input /path/to/screensaver.txt`.
 
 ## Building From Source
 
-Requires Go 1.22+ (zero external Go dependencies, pure standard library):
-
 ```bash
-make test          # Run unit tests across all 14 effects & resolutions
-make build-windows # Cross-compile dist/Hemati.scr (Win64 GUI PE32+)
-make build-linux   # Compile dist/hemati-screensaver (Linux x64)
-make package       # Build Windows .zip and Linux .tar.gz release bundles
+make test          # Run Go unit tests across all 14 effects & resolutions
+make package       # Build Windows, Linux (amd64 + arm64), and Chromebook bundles
+./macos/build-saver.sh # On macOS: build universal Hemati.saver bundle
 ```
 
 ## License
