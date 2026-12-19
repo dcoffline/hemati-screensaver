@@ -86,15 +86,19 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           ls -lh artifacts/
+          cat << 'EOF' > release-notes.md
+          ## Downloads
+
+          - **Windows 10/11 (x64):** `Hemati-Screensaver-Windows.zip` — Extract and double-click `Install-Hemati-Screensaver.bat`.
+          - **macOS (Apple Silicon & Intel):** `Hemati-Screensaver-macOS.zip` — Extract and run `./install-macos.sh` to install native `Hemati.saver` into System Settings (plus universal terminal CLI).
+          - **Chromebook (ChromeOS):** `Hemati-Screensaver-Chromebook.zip` — Includes the auto-idle Manifest V3 Chrome Extension (`extension/`) AND offline fullscreen PWA (`pwa/`). Also available live at https://dcoffline.github.io/hemati-screensaver/.
+          - **Linux (Omarchy & Any Distro):** `Hemati-Screensaver-Linux-amd64.tar.gz` or `Hemati-Screensaver-Linux-arm64.tar.gz` (includes `install-omarchy.sh` + standalone TrueColor terminal binary).
+
+          ### Highlights
+          - Exact Hemati Unicode block wordmark with 14 animated effects & 5 color themes (Hackerman default)
+          - Pixel-exact HiDPI/Retina rendering with zero font seams and zero external runtime dependencies
+          EOF
+          sed -i 's/^          //' release-notes.md
           gh release create "${GITHUB_REF_NAME}" artifacts/* \
             --title "${GITHUB_REF_NAME} — Windows, macOS, Chromebook & Linux" \
-            --notes "## Downloads
-
-- **Windows 10/11 (x64):** \`Hemati-Screensaver-Windows.zip\` — Extract and double-click \`Install-Hemati-Screensaver.bat\`.
-- **macOS (Apple Silicon & Intel):** \`Hemati-Screensaver-macOS.zip\` — Extract and run \`./install-macos.sh\` to install native \`Hemati.saver\` into System Settings (plus universal terminal CLI).
-- **Chromebook (ChromeOS):** \`Hemati-Screensaver-Chromebook.zip\` — Includes the auto-idle Manifest V3 Chrome Extension (\`extension/\`) AND offline fullscreen PWA (\`pwa/\`). Also available live at https://dcoffline.github.io/hemati-screensaver/.
-- **Linux (Omarchy & Any Distro):** \`Hemati-Screensaver-Linux-amd64.tar.gz\` or \`Hemati-Screensaver-Linux-arm64.tar.gz\` (includes \`install-omarchy.sh\` + standalone TrueColor terminal binary).
-
-### Highlights
-- Exact Hemati Unicode block wordmark with 14 animated effects & 5 color themes (Hackerman default)
-- Pixel-exact HiDPI/Retina rendering with zero font seams and zero external runtime dependencies"
+            --notes-file release-notes.md
