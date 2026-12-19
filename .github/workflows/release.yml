@@ -100,5 +100,6 @@ jobs:
           EOF
           sed -i 's/^          //' release-notes.md
           gh release create "${GITHUB_REF_NAME}" artifacts/* \
+            --repo "${GITHUB_REPOSITORY}" \
             --title "${GITHUB_REF_NAME} — Windows, macOS, Chromebook & Linux" \
             --notes-file release-notes.md
